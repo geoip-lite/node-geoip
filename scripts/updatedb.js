@@ -10,6 +10,7 @@ var https = require('https');
 var path = require('path');
 var zlib = require('zlib');
 var readline = require('readline');
+var { finished } = require('stream/promises');
 
 var chalk = require('chalk');
 var iconv = require('iconv-lite');
@@ -434,7 +435,7 @@ async function processCountryData(src, dest) {
 		if(i == 1) continue;
 		await processLine(line);
 	}
-	datFile.close();
+	await finished(datFile.end());
 	console.log(chalk.green(' DONE'));
 }
 
@@ -550,7 +551,7 @@ async function processCityData(src, dest) {
 		if(i == 1) continue;
 		await processLine(line);
 	}
-	datFile.close();
+	await finished(datFile.end());
 }
 
 function processCityDataNames(src, dest, cb) {
