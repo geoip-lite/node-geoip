@@ -60,4 +60,26 @@ describe('updatedb', function () {
 			assert.deepStrictEqual(actual.ll, [40.5, -73.5]);
 		});
 	});
+
+	it('should store checksums and skip databases that are up to date', function () {
+		assertComplete(run([]));
+		assert.strictEqual(fs.readFileSync(path.join(dir, 'data/city.checksum'), 'utf8'), 'City-checksum');
+
+		var result = run([]);
+		assertComplete(result);
+		assert.match(result.stdout, /"city" is up to date/);
+		assert.doesNotMatch(result.stdout, /Processing/);
+	});
+
+	it('should fail on an HTTP error', function () {
+		var result = run(['force'], { MOCK_STATUS: '401' });
+		assert.strictEqual(result.status, 1);
+		assert.match(result.stdout, /HTTP Request Failed \[401/);
+	});
+
+	it('should fail without a license key', function () {
+		var result = run([], { LICENSE_KEY: undefined });
+		assert.strictEqual(result.status, 1);
+		assert.match(result.stdout, /Missing license_key/);
+	});
 });
