@@ -11,7 +11,7 @@
 	"engines"        :  { "node": ">=24.0.0" },
 	"scripts"        :  {
 		"pretest": "eslint .",
-		"test": "node --test test/tests.js",
+		"test": "node --test test/tests.js test/updatedb.js",
 		"updatedb": "node scripts/updatedb.js",
 		"updatedb-debug": "node scripts/updatedb.js debug",
 		"updatedb-force": "node scripts/updatedb.js force"
@@ -29,7 +29,8 @@
 	"devDependencies":  {
 		"@eslint/js": "^10.0.0",
 		"eslint": "^10.0.0",
-		"globals": "^17.0.0"
+		"globals": "^17.0.0",
+		"yazl": "^3.3.1"
 	},
 	"license"        :  "Apache-2.0"
 }
