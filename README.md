@@ -74,7 +74,7 @@ Run `cd node_modules/geoip-lite && npm run-script updatedb license_key=YOUR_LICE
 
 You can create a maxmind account [here](https://www.maxmind.com/en/geolite2/signup)
 
-**NOTE** that this requires a lot of RAM.  It is known to fail on on a Digital Ocean or AWS micro instance.
+**NOTE** that this requires a lot of RAM.  It is known to fail on a Digital Ocean or AWS micro instance.
 There are no plans to change this.  `geoip-lite` stores all data in RAM in order to be fast.
 
 API
@@ -143,10 +143,10 @@ Package stores checksums of MaxMind data and by default only downloads them if c
 ### Ways to update data ###
 
 ```shell
-#update data if new data is available
+# Update only if new data is available
 npm run-script updatedb license_key=YOUR_LICENSE_KEY
 
-#force udpate data even if checkums have not changed
+# Force an update even if the checksums have not changed
 npm run-script updatedb-force license_key=YOUR_LICENSE_KEY
 ```
 
