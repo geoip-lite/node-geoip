@@ -196,6 +196,31 @@ GEOTMPDIR=/some/path
 GEODATADIR=/some/path
 ```
 
+#### Using a custom data directory
+
+Set `GEODATADIR` to an **absolute path** before running the updater and before
+loading `geoip-lite` in your app. A relative path can point to two different
+places. The updater resolves it from its working directory, while the library
+resolves it from the directory containing `geoip.js`.
+
+For example, from your application root in a Bash shell with `LICENSE_KEY`
+already set in the environment:
+
+```bash
+export GEODATADIR="$PWD/geoip-data"
+mkdir -p "$GEODATADIR"
+node ./node_modules/geoip-lite/scripts/updatedb.js
+```
+
+The updater requires an existing writable directory. Start your app with the
+same `GEODATADIR` after the update succeeds. Only the updater needs the MaxMind
+license key.
+
+In Docker, mount a persistent volume at the data directory so updates survive
+container replacement. If the updater and app run in separate containers,
+mount the same volume in both and set `GEODATADIR` in each container to its
+mount path. Populate an empty volume before starting the app.
+
 Caveats
 -------
 
