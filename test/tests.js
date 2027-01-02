@@ -67,6 +67,23 @@ describe('geoip-lite', function () {
 		assert.strictEqual(actual.metro, 0);
 	});
 
+	it('should handle IPv4-mapped IPv6 addresses written in hex', function () {
+		var expected = geoip.lookup('72.229.28.185');
+		assert.notStrictEqual(expected, null);
+		assert.deepStrictEqual(geoip.lookup('::ffff:72.229.28.185'), expected);
+		assert.deepStrictEqual(geoip.lookup('::ffff:48e5:1cb9'), expected);
+		assert.deepStrictEqual(geoip.lookup('0:0:0:0:0:FFFF:48E5:1CB9'), expected);
+		assert.deepStrictEqual(geoip.lookup('0000:0000:0000:0000:0000:ffff:48e5:1cb9'), expected);
+
+		expected = geoip.lookup('193.0.6.139');
+		assert.notStrictEqual(expected, null);
+		assert.deepStrictEqual(geoip.lookup('::ffff:c100:68b'), expected);
+
+		// Not IPv4-mapped, although they start with ::ffff:
+		assert.strictEqual(geoip.lookup('::ffff:1'), null);
+		assert.strictEqual(geoip.lookup('::ffff:0:48e5:1cb9'), null);
+	});
+
 	it('should reload data synchronously', function () {
 		var before4 = geoip.lookup('75.82.117.180');
 		assert.notStrictEqual(before4, null);
